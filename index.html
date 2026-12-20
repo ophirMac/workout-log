@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>יומן אימונים A/B</title>
+<meta name="description" content="יומן אימוני כוח אישי: משקלים, חזרות, היסטוריה ועדכון טבלת האימונים.">
+<meta name="theme-color" content="#d1121f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="אימונים">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url(fonts/heebo-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url(fonts/heebo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+2212}
+@font-face{font-family:Heebo;font-weight:500;font-display:swap;src:url(fonts/heebo-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:500;font-display:swap;src:url(fonts/heebo-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+2212}
+@font-face{font-family:Heebo;font-weight:700;font-display:swap;src:url(fonts/heebo-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:700;font-display:swap;src:url(fonts/heebo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+2212}
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(fonts/karantina-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Karantina;font-weight:700;font-display:swap;src:url(fonts/karantina-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+2212}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141415);--ink:light-dark(#161616,#f4f2ee);--soft:light-dark(#5a5a5a,#b3b0aa);--line:light-dark(#dcdad6,#35353a);--field:light-dark(#f2f0ec,#232327);--red:light-dark(#d1121f,#a90f1a);--blue:light-dark(#0b4fd6,#0c3fa8);--yel:#ffc800;--go:light-dark(#137a3a,#1b8f47);--hit:light-dark(#fff0b3,#4a3c00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif;overflow-x:clip;--main:var(--red)}
+body[data-tab=B]{--main:var(--blue)}body[data-tab=H]{--main:light-dark(#161616,#2a2a2f)}
+h1,h2,h3,.num{font-family:Karantina,Heebo,Impact,sans-serif;font-weight:700;line-height:1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:46px;border:0;border-radius:8px;padding:8px 18px;font-weight:700;cursor:pointer;background:var(--field);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px;box-shadow:0 0 0 2px #161616}
+input,textarea{background:var(--field);border:2px solid transparent;border-radius:8px;padding:8px 12px;width:100%;min-height:46px}
+input:focus,textarea:focus{border-color:var(--ink);outline:0;box-shadow:none}
+::placeholder{color:var(--soft);opacity:.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--main);z-index:4}
+.in{max-width:1080px;margin-inline:auto;padding-inline:18px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-tab="A">
+
+<style>
+header{padding-top:env(safe-area-inset-top,0px);background:var(--main);color:#fff;overflow:hidden;transition:background .25s}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-block:14px 20px}
+nav button{background:#0003;color:#fff;padding-inline:6px}nav button[aria-pressed=true]{background:#fff;color:#161616}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px}
+h1{font-size:clamp(50px,13vw,76px);line-height:.86}.top p{margin:8px 0 0;font-size:17px}
+.count{font-size:clamp(50px,13vw,76px);line-height:.86;white-space:nowrap;direction:ltr}
+.top{padding-bottom:14px}.bar{position:relative;height:150px;margin-top:-4px;display:flex;align-items:center;gap:5px}
+.bar::before{content:"";position:absolute;inset-inline:-100vw;height:16px;top:67px;background:linear-gradient(#fafafa,#b9bcc2 55%,#85888f)}
+.bar i{position:relative;flex:0 1 34px;border-radius:6px;background:var(--main);box-shadow:inset 0 0 0 2px #ffffff80;transition:background .3s}
+.bar b{position:relative;width:16px;height:46px;border-radius:4px;background:linear-gradient(#e6e7ea,#8d9097);margin-inline-end:4px;flex:none}
+.bar i.on{background:var(--c);box-shadow:inset -5px 0 0 #0003,inset 4px 0 0 #fff6}
+</style>
+<header><div class="in">
+<nav aria-label="בחירת תצוגה"><button id="tA" data-go="A">אימון A</button><button id="tB" data-go="B">אימון B</button><button id="tH" data-go="H">היסטוריה</button></nav>
+<div class="top"><div><h1 id="title">אימון A</h1><p id="sub">דגש חזה</p></div><div class="num count" id="count" aria-live="polite"></div></div>
+<div class="bar" id="bar" aria-hidden="true"></div>
+</div></header>
+
+<style>
+.ex{padding-block:24px;border-bottom:1px solid var(--line);display:grid;gap:14px}
+.ex h3{font-size:34px}.goal{font-weight:700;margin:6px 0 0}.ex p{margin:4px 0 0}.soft{color:var(--soft)}
+.ex details{margin-top:8px}.ex summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:4px}.ex summary::-webkit-details-marker{display:none}.ex summary::before{content:"+";font-size:22px;line-height:1;width:14px;text-decoration:none;display:inline-block}.ex details[open] summary::before{content:"−"}
+.ex ol{margin:2px 0 8px;padding-inline-start:22px}.ex li{padding-block:3px}
+.form{display:grid;gap:12px}.row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.lab{display:block;font-size:14px;font-weight:500;color:var(--soft);margin-bottom:4px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:6px;direction:ltr}.step button{font-size:24px;padding:0}
+.step input,.sets input{font:700 32px/1 Karantina,Heebo,sans-serif;text-align:center;height:54px;padding:0}
+.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sets input.ok{background:var(--main);color:#fff}
+.last{justify-content:space-between;gap:10px;width:100%;font-weight:500;text-align:start;font-size:15px;background:none;border:2px solid var(--line);padding-inline:12px}.last b{flex:none}
+.tip{background:var(--hit);border-radius:8px;padding:8px 12px;font-weight:500;margin:0!important}
+.cam{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:500}.cam input{width:24px;min-height:24px;height:24px;margin:0;accent-color:#161616;flex:none;padding:0}
+.end{padding-block:24px;display:grid;gap:14px}
+@media(min-width:660px){.ex{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:32px}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.end{grid-template-columns:200px minmax(0,1fr)}.ex h3{font-size:40px}}
+.ses{padding-block:22px;border-bottom:1px solid var(--line)}.ses h2{font-size:36px}
+.ses ul{list-style:none;margin:12px 0;padding:0}.ses li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding-block:7px}.ses li b{white-space:nowrap}.ses li small{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.empty{padding-block:44px;max-width:34em}.empty h2{font-size:40px;margin-bottom:10px}
+</style>
+<main class="in" id="main"></main>
+
+<style>
+.rules{background:var(--main);color:#fff;padding-block:32px;margin-top:8px}.rules h2{font-size:40px}
+.rules dl{margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 28px}.rules dt{font-weight:700}.rules dd{margin:2px 0 0}
+.foot{padding-block:20px;display:grid;gap:12px;justify-items:start}.foot p{margin:0;color:var(--soft);font-size:15px}
+.dock{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-block:10px max(10px,env(safe-area-inset-bottom,0px));z-index:2}
+.dock .in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px}.dock button{min-height:52px;padding-inline:8px}
+.go{background:var(--go)!important;color:#fff!important}.go:disabled{opacity:.6}
+#toast{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom,0px));inset-inline:16px;margin-inline:auto;max-width:440px;background:#161616;color:#fff;border:1px solid #555;border-radius:10px;padding:8px 8px 8px 16px;padding-inline:16px 8px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;z-index:3}#toast button{background:#fff;color:#161616;flex:none}
+</style>
+<section class="rules"><div class="in"><h2>דגשים כלליים מהמאמן</h2><dl>
+<div><dt>RIR</dt><dd>3-4 בכל התרגילים</dd></div>
+<div><dt>התקדמות</dt><dd>הגעת לקצה העליון של החזרות בכל הסטים? מעלים משקל.</dd></div>
+<div><dt>מנוחה</dt><dd>שלושת התרגילים הראשונים 2-3 דק', השאר 60-90 שנ'</dd></div>
+<div><dt>אירובי</dt><dd>בלי ריצה קשה ביום שלפני אימון A</dd></div>
+<div><dt>סדר השבוע</dt><dd>שבוע 1: A, B, A. שבוע 2: B, A, B. בימים לא רצופים.</dd></div>
+</dl></div></section>
+<div class="in foot"><div id="inst"><p id="instT"></p><button id="instB" hidden>הוספה למסך הבית</button></div>
+<button id="openCfg">חיבור לטבלה וגיבוי</button><p id="store">האימונים נשמרים במכשיר הזה.</p></div>
+<div class="dock" id="dock"><div class="in"><button id="save">סיום אימון</button><button id="send" class="go">עדכון הטבלה</button></div></div>
+<div id="toast" role="status" hidden><span></span><button hidden></button></div>
+
+<style>
+dialog{border:0;border-radius:16px;padding:20px;width:min(560px,calc(100vw - 24px));background:var(--bg);color:var(--ink);max-height:92dvh}dialog::backdrop{background:#000a}
+dialog h2{font-size:38px}.dh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+dialog ol{padding-inline-start:22px;margin:12px 0}dialog li{padding-block:4px}dialog .acts{margin-top:10px}#cs{font-weight:700;margin:10px 0 0}hr{border:0;border-top:1px solid var(--line);margin:22px 0 16px}code{direction:ltr;unicode-bidi:isolate;font-size:15px}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">חיבור לטבלה</h2><button id="x">סגירה</button></div>
+<p style="margin:8px 0 0">פעם אחת, רצוי מהמחשב. צריך הרשאת עריכה בטבלה.</p>
+<ol><li>פותחים את הטבלה, ובתפריט: <code>Extensions → Apps Script</code>.</li><li>מוחקים את מה שכתוב שם, מדביקים את הקוד ושומרים.</li><li><code>Deploy → New deployment → Web app</code></li><li><code>Execute as: Me</code><br><code>Who has access: Anyone</code></li><li>מאשרים את ההרשאה ומעתיקים את הקישור שמסתיים ב-<code>/exec</code>.</li></ol>
+<button id="code">העתקת הקוד</button>
+<label class="lab" for="url" style="margin-top:16px">הקישור מ-Apps Script</label><input id="url" dir="ltr" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+<div class="acts"><button id="test" class="go">שמירה ובדיקת החיבור</button></div><p id="cs" role="status"></p>
+<p>הקישור נשמר רק במכשיר הזה. מי שמחזיק בו יכול למלא את הטבלה, אז לא כדאי לשתף אותו.</p>
+<hr><h2>גיבוי</h2><p style="margin:8px 0 0">האימונים שמורים במכשיר הזה בלבד. קובץ גיבוי מעביר אותם לטלפון אחר.</p>
+<div class="acts"><button id="exp">שמירת גיבוי</button><button id="impB">טעינת גיבוי</button><input type="file" id="imp" accept=".json,application/json" hidden aria-label="קובץ גיבוי"></div></dialog>
+
+<script>
+{
+const P={A:{focus:'דגש חזה',ex:[
+ {id:'hack',n:'האק סקוואט',r:'6-10',s:3,t:"ירידה 2-3 שנ'",c:'עד ירך מקבילה, ברכיים לכיוון האצבעות',cam:1},
+ {id:'incline',n:'לחיצת חזה בשיפוע חיובי',r:'8-12',s:3,c:'שיפוע 30°, שכמות מכווצות מעט',cam:1},
+ {id:'row',n:'חתירה במכונה עם תמיכה בחזה',r:'12-20',s:3,c:'חזה צמוד לתמיכה, משיכה עם המרפקים',cam:1},
+ {id:'legcurl',n:'כפיפת ברך',r:'10-15',s:2,t:'ירידה איטית'},
+ {id:'lateral',n:'הרחקת כתף עם כבל בודד',r:'12-15',s:2,c:'עד גובה הכתף, בלי תנופה'},
+ {id:'curl',n:'כפיפת מרפקים בישיבה',r:'10-15',s:2,c:'מרפקים צמודים'},
+ {id:'calf',n:'עליות תאומים',r:'12-15',s:2,t:'עצירה של שנייה בחלק התחתון',c:'טווח מלא'}]},
+B:{focus:'דגש גב',ex:[
+ {id:'pullup',n:'מתח',s:3,c:'טווח מלא. לרשום כמה חזרות עושה',cam:1,bw:1},
+ {id:'rdl',n:'דדליפט רומני עם דאמבלים',r:'10-15',s:3,t:"ירידה 3 שנ'",c:'גב ניטרלי, משקולות צמודות לרגליים',cam:1},
+ {id:'dips',n:'מקבילים',s:3,c:'עד 90° במרפק. לרשום כמה חזרות עושה',cam:1,bw:1},
+ {id:'press',n:'לחיצת כתפיים במכונה/מוט',r:'8-12',s:2,c:'בטן וישבן מכווצים מעט',cam:1},
+ {id:'legext',n:'פשיטת ברך',r:'10-15',s:2},
+ {id:'triceps',n:'פשיטת מרפקים בכבל',r:'10-15',s:2,c:'מרפקים צמודים'},
+ {id:'abs',n:'בטן',r:'10-15',s:3,c:'לבחירה'}]}};
+const HOW={
+hack:[['הגב והאגן צמודים למשענת, כפות הרגליים ברוחב הכתפיים במרכז הפלטה.','משחררים את הנעילה ויורדים לאט, עד שהירך מקבילה לפלטה.','דוחפים דרך כל כף הרגל ועולים, בלי לנעול את הברכיים בכוח.'],'ברכיים שקורסות פנימה או עקבים שמתרוממים.'],
+incline:[['מכוונים את הספסל ל-30°, כפות הרגליים יציבות על הרצפה.','מכווצים מעט את השכמות ומורידים בשליטה לכיוון החזה העליון.','דוחפים למעלה עד יישור כמעט מלא של המרפקים.'],'כתפיים שעולות לאוזניים או מרפקים פתוחים לגמרי לצדדים.'],
+row:[['מכוונים את המושב כך שהחזה נשען על הכרית והידיים מגיעות לידיות.','מושכים את המרפקים לאחור ומקרבים את השכמות.','עוצרים לרגע ומחזירים לאט עד מתיחה מלאה.'],'ניתוק החזה מהכרית ומשיכה בתנופה של הגב.'],
+legcurl:[['מיישרים את הברך עם ציר המכונה, והכרית יושבת מעט מעל העקב.','מכופפים את הברכיים ומביאים את הכרית לכיוון הישבן.','מחזירים לאט, עד כמעט יישור מלא.'],'הרמת האגן מהמושב או שחרור מהיר של המשקל.'],
+lateral:[['עומדים בצד לכבל הנמוך ואוחזים בידית ביד הרחוקה ממנו.','מרימים את היד הצידה עם כיפוף קל במרפק, עד גובה הכתף.','מורידים לאט. מסיימים צד אחד ועוברים לשני.'],'הטיית הגוף לצורך תנופה או הרמת הכתף לאוזן.'],
+curl:[['יושבים זקוף, הידיים ישרות לצד הגוף וכפות הידיים פונות קדימה.','מכופפים את המרפקים ומרימים, כשהמרפקים נשארים במקום.','מורידים לאט עד יישור מלא.'],'מרפקים שזזים קדימה או נדנוד של הגב.'],
+calf:[['כריות כפות הרגליים על המדרגה, העקבים באוויר.','יורדים עד מתיחה ועוצרים שם שנייה.','עולים הכי גבוה שאפשר על קצות האצבעות ויורדים בשליטה.'],'קפיצות מהירות בחלק התחתון או טווח חלקי.'],
+pullup:[['אוחזים במוט מעט רחב מהכתפיים, כפות הידיים קדימה.','מורידים את השכמות ומושכים את המרפקים למטה, עד שהסנטר מעל המוט.','יורדים לאט עד יישור מלא של הידיים.'],'נדנוד של הרגליים או ירידה חלקית.'],
+rdl:[['עומדים ברוחב האגן, ברכיים כפופות מעט, המשקולות צמודות לירכיים.','דוחפים את הישבן לאחור ומורידים לאורך הרגליים, עד מתיחה בירך האחורית.','לוחצים ברצפה ומחזירים את האגן קדימה לעמידה.'],'עיגול הגב. אם הוא מתחיל להתעגל, עוצרים את הירידה שם.'],
+dips:[['מתחילים בידיים ישרות, כתפיים נמוכות, גוף מוטה מעט קדימה.','יורדים בשליטה עד זווית של 90° במרפק.','דוחפים חזרה למעלה עד יישור הידיים.'],'ירידה עמוקה מדי או כתפיים שעולות לאוזניים.'],
+press:[['הידיות או המוט בגובה הכתפיים, אחיזה מעט רחבה מהן.','מכווצים מעט בטן וישבן ודוחפים ישר למעלה.','מורידים בשליטה חזרה לגובה הכתפיים.'],'הקשתת הגב התחתון כדי לסיים את החזרה.'],
+legext:[['מיישרים את הברך עם ציר המכונה, והכרית מעל כף הרגל.','מיישרים את הברכיים ועוצרים לרגע למעלה.','מורידים לאט, בלי להניח את המשקל בין החזרות.'],'בעיטה מהירה או ניתוק הישבן מהמושב.'],
+triceps:[['עומדים מול כבל גבוה, המרפקים צמודים לגוף וכפופים.','דוחפים למטה עד יישור מלא, רק מהמרפק.','חוזרים לאט עד שהאמה עוברת מעט את גובה המרפק.'],'מרפקים שזזים קדימה או הישענות של הגוף על הכבל.'],
+abs:[['התרגיל לבחירתך. לדוגמה, כפיפות בטן: שוכבים על הגב, ברכיים כפופות.','נושפים ומקרבים את הצלעות לאגן, עד שהשכמות מתנתקות מהרצפה.','יורדים לאט, והגב התחתון נשאר על הרצפה.'],'משיכת הראש והצוואר עם הידיים.']};
+const KEY='workout-ab-v1',CFG='workout-ab-sheet',$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let docs={},tab='A';
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const nice=s=>day(s).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric',year:'numeric'});
+
+/* ---------- data ---------- */
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({docs}))}catch{$('store').textContent='הדפדפן חוסם שמירה במכשיר. האימון יימחק כשהדף ייסגר.'}};
+const put=(id,d)=>{docs[id]=d;keep()};
+const drop=id=>{delete docs[id];keep()};
+const today=()=>iso(new Date()),dayOf=d=>d.day||(d.at?iso(new Date(d.at)):today());
+const draft=w=>docs['draft-'+w]||{kind:'draft',w,at:0,e:{}};
+const filled=e=>!!e&&(!!e.kg||!!e.note||!!e.cam||(e.sets||[]).some(Boolean));
+const hasData=d=>!!d&&(Object.values(d.e||{}).some(filled)||!!d.note);
+const done=(x,e)=>!!e&&Array.from({length:x.s},(_,i)=>e.sets?.[i]).every(Boolean);
+const sessions=()=>Object.entries(docs).filter(([,d])=>d.kind==='session').map(([id,d])=>({id,...d})).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
+const last=(w,x)=>{const sid=draft(w).sid;return sessions().find(s=>s.w===w&&s.id!==sid&&(s.e[x.id]?.kg||s.e[x.id]?.sets?.some(Boolean)))?.e[x.id]};
+const nextUp=()=>{const s=sessions()[0];return s&&s.w==='A'?'B':'A'};
+const topHit=(x,e)=>x.r&&done(x,e)&&e.sets.slice(0,x.s).every(v=>+v>=+x.r.split('-')[1]);
+const kgText=(x,e)=>e.kg?e.kg+' ק״ג':x.bw?'משקל גוף':'';
+const repText=(x,e)=>(e.sets||[]).some(Boolean)?Array.from({length:x.s},(_,i)=>e.sets[i]||'–').join(', '):'';
+
+/* ---------- screens ---------- */
+const PL=[[128,'#fff'],[128,'#ffc800'],[128,'#161616'],[94,'#ffc800'],[94,'#fff'],[68,'#161616'],[68,'#ffc800']];
+function head(){
+ document.body.dataset.tab=tab;
+ for(const t of['A','B','H'])$('t'+t).setAttribute('aria-pressed',t===tab);
+ const H=tab==='H';$('dock').hidden=H;document.querySelector('meta[name=theme-color]').content={A:'#d1121f',B:'#0b4fd6',H:'#161616'}[tab];
+ if(H){const n=sessions().length;$('title').textContent='היסטוריה';$('sub').textContent=n===1?'אימון אחד שמור':n?n+' אימונים שמורים':'עוד אין אימונים שמורים';$('count').textContent='';$('bar').hidden=true;return}
+ const d=draft(tab),on=P[tab].ex.map(x=>done(x,d.e[x.id]));
+ $('bar').hidden=false;$('title').textContent='אימון '+tab;
+ $('sub').textContent=P[tab].focus+' · '+(d.sid?'עריכה של ':'')+nice(d.date||(hasData(d)?dayOf(d):today()));
+ $('count').textContent=on.filter(Boolean).length+'/7';$('count').setAttribute('aria-label',on.filter(Boolean).length+' מתוך 7 תרגילים הושלמו');
+ $('bar').innerHTML='<b></b>'+PL.map(([h,c],i)=>`<i class="${on[i]?'on':''}" style="height:${h}px;--c:${c}"></i>`).join('');
+ $('save').textContent=d.sid?'שמירת שינויים':'סיום אימון';sendLabel();
+}
+const tip=(x,e)=>topHit(x,e)?'קצה עליון בכל הסטים. בפעם הבאה מעלים משקל.':'';
+function card(x){
+ const e=draft(tab).e[x.id]||{},l=last(tab,x),k=tab+'-'+x.id,up=l&&topHit(x,l);
+ return `<section class="ex" data-x="${x.id}"><div><h3>${x.n}</h3>
+ <p class="goal">${x.s} סטים · ${x.r?x.r+' חזרות':'כמה חזרות שיוצא'} · <span style="white-space:nowrap">RIR 3-4</span></p>
+ ${x.c?`<p>${x.c}</p>`:''}${x.t?`<p>קצב: ${x.t}</p>`:''}
+ <details><summary>איך עושים את זה?</summary><ol>${HOW[x.id][0].map(t=>`<li>${t}</li>`).join('')}</ol><p><strong>להימנע:</strong> ${HOW[x.id][1]}</p></details></div>
+ <div class="form">
+ ${l?`<button class="last" data-use="${esc(l.kg||'')}"><span>פעם קודמת: ${esc(kgText(x,l))}${repText(x,l)?`<br>חזרות: ${esc(repText(x,l))}`:''}${up?'<br><strong>הגיע הזמן להעלות משקל</strong>':''}</span>${l.kg?'<b>אותו משקל</b>':''}</button>`:''}
+ <div class="row"><div><label class="lab" for="kg-${k}">${x.bw?'תוספת בק״ג, אם יש':'משקל בק״ג'}</label>
+ <div class="step"><button data-d="-2.5" aria-label="הורדת 2.5 קילו, ${x.n}">−</button><input id="kg-${k}" data-f="kg" inputmode="decimal" autocomplete="off" maxlength="6" value="${esc(e.kg)}" placeholder="${esc(l?.kg||(x.bw?'גוף':''))}"><button data-d="2.5" aria-label="הוספת 2.5 קילו, ${x.n}">+</button></div></div>
+ <div class="sets">${Array.from({length:x.s},(_,i)=>`<div><label class="lab" for="r${i}-${k}">סט ${i+1}</label><input id="r${i}-${k}" data-f="r" data-i="${i}" class="${e.sets?.[i]?'ok':''}" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="חזרות בסט ${i+1}, ${x.n}" value="${esc(e.sets?.[i])}" placeholder="${esc(l?.sets?.[i]||'')}"></div>`).join('')}</div></div>
+ <p class="tip" ${tip(x,e)?'':'hidden'}>${tip(x,e)}</p>
+ <input id="n-${k}" data-f="note" maxlength="400" aria-label="הערה למאמן על ${x.n}" placeholder="הערה למאמן" value="${esc(e.note)}">
+ ${x.cam?`<label class="cam"><input type="checkbox" id="c-${k}" data-f="cam" ${e.cam?'checked':''}>צילמתי את התרגיל (המאמן ביקש סרטון)</label>`:''}
+ </div></section>`}
+function draw(){
+ head();
+ if(tab==='H'){drawHist();return}
+ const d=draft(tab);
+ $('main').innerHTML=P[tab].ex.map(card).join('')+`<div class="end"><div><label class="lab" for="date-${tab}">תאריך האימון</label><input type="date" id="date-${tab}" data-f="date" value="${esc(d.date||(hasData(d)?dayOf(d):today()))}"></div><div><label class="lab" for="gen-${tab}">הערה כללית על האימון</label><input id="gen-${tab}" data-f="gen" maxlength="600" value="${esc(d.note)}"></div></div>`;
+}
+function drawHist(){
+ const s=sessions();
+ $('main').innerHTML=s.length?s.map(d=>`<article class="ses" data-s="${esc(d.id)}"><h2>אימון ${esc(d.w)}</h2><p class="soft" style="margin:4px 0 0">${esc(nice(d.date))}</p><ul>${P[d.w].ex.filter(x=>filled(d.e[x.id])).map(x=>{const e=d.e[x.id];return `<li><span>${x.n}</span><b>${esc(kgText(x,e))}</b><small>${esc([repText(x,e)&&'חזרות: '+repText(x,e),e.cam&&'צולם',e.note].filter(Boolean).join(' · '))}</small></li>`}).join('')}</ul>${d.note?`<p>${esc(d.note)}</p>`:''}<div class="acts"><button class="${d.pushed?'':'go'}" data-a="send">${d.pushed?'עודכן בטבלה, לעדכן שוב':'עדכון הטבלה'}</button><button data-a="edit">עריכה</button><button data-a="del">מחיקה</button></div></article>`).join('')
+ :'<div class="empty"><h2>כאן יופיעו האימונים שלך</h2><p>ממלאים משקלים וחזרות באימון A או B ולוחצים על ״סיום אימון״. בפעם הבאה המספרים הקודמים יחכו ליד כל תרגיל.</p></div>';
+}
+function go(t){tab=t;draw();scrollTo(0,0)}
+
+/* ---------- editing ---------- */
+function change(fn){const d=structuredClone(draft(tab));fn(d);d.at=Math.max(Date.now(),d.at+1);d.day||=today();d.pushed=false;put('draft-'+tab,d)}
+function setF(sec,fn){const x=P[tab].ex.find(x=>x.id===sec.dataset.x);change(d=>{const e=d.e[x.id]||={};e.sets||=[];fn(e)});const p=sec.querySelector('.tip'),t=tip(x,draft(tab).e[x.id]);p.textContent=t;p.hidden=!t;head()}
+$('main').addEventListener('input',ev=>{
+ const i=ev.target,f=i.dataset.f,sec=i.closest('.ex');if(!f)return;
+ if(f==='kg'){const v=i.value.replace(',','.').replace(/[^\d.]/g,'').replace(/(\..*)\./g,'$1');if(v!==i.value)i.value=v;setF(sec,e=>e.kg=v)}
+ else if(f==='r'){const v=i.value.replace(/\D/g,'');if(v!==i.value)i.value=v;i.classList.toggle('ok',!!v);setF(sec,e=>{for(let n=0;n<=+i.dataset.i;n++)e.sets[n]||='';e.sets[i.dataset.i]=v})}
+ else if(f==='note')setF(sec,e=>e.note=i.value);
+ else if(f==='cam')setF(sec,e=>e.cam=i.checked);
+ else if(f==='date')change(d=>d.date=i.value);
+ else if(f==='gen')change(d=>d.note=i.value);
+});
+$('main').addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const sec=b.closest('.ex');
+ if(sec){const k=sec.querySelector('[data-f=kg]');
+  if(b.dataset.d){const base=parseFloat(k.value||k.placeholder)||0,v=Math.max(0,Math.round((base+ +b.dataset.d)*100)/100);k.value=v||''}
+  else if(b.dataset.use)k.value=b.dataset.use;else return;
+  setF(sec,e=>e.kg=k.value);return}
+ const id=b.closest('.ses')?.dataset.s,d=docs[id];if(!d)return;
+ if(b.dataset.a==='send')push(id,b);
+ if(b.dataset.a==='del'){drop(id);draw();toast('האימון נמחק','ביטול',()=>{put(id,d);draw()})}
+ if(b.dataset.a==='edit'){const old=draft(d.w),o=structuredClone(d);put('draft-'+d.w,{kind:'draft',w:d.w,at:Date.now(),day:today(),e:o.e,date:o.date,pushed:!!o.pushed,note:o.note||'',sid:id});go(d.w);
+  if(hasData(old)&&old.sid!==id)toast('האימון שהיה פתוח הוחלף','החזרה',()=>{put('draft-'+d.w,{...old,at:Date.now()});draw()})}
+});
+function saveDraft(w){
+ const d=draft(w);if(!hasData(d))return null;
+ const at=Date.now(),id=d.sid||'s-'+at+w;
+ put(id,{kind:'session',w,at,date:d.date||dayOf(d),e:structuredClone(d.e),note:d.note||'',pushed:!!d.pushed});
+ put('draft-'+w,{kind:'draft',w,at:0,e:{}});return id}
+$('save').onclick=()=>{const id=saveDraft(tab);if(!id)return toast('עוד לא הוזן שום משקל או חזרות');go('H');docs[id].pushed?toast('האימון נשמר בהיסטוריה'):toast('האימון נשמר בהיסטוריה','עדכון הטבלה',()=>push(id))};
+/* יום חדש: מה שנשאר פתוח מיום קודם עובר להיסטוריה, ונפתח אימון חדש עם התאריך של היום */
+function newDay(){
+ const old=['A','B'].filter(w=>{const d=draft(w);return hasData(d)&&dayOf(d)<today()&&Date.now()-d.at>3*36e5});
+ old.forEach(saveDraft);return old.length}
+const start=()=>{const o=['A','B'].filter(w=>hasData(draft(w))).sort((a,b)=>draft(b).at-draft(a).at);return o[0]||nextUp()};
+let seen=today();
+addEventListener('visibilitychange',()=>{if(document.hidden)return;const n=newDay();if(n||seen!==today()){seen=today();go(start());if(n)toast('האימון הקודם נשמר בהיסטוריה. זה אימון חדש.')}});
+document.querySelector('nav').onclick=e=>{const t=e.target.dataset.go;if(t)go(t)};
+
+/* ---------- updating the sheet ---------- */
+let sheet='',pend=null,sending=false;try{sheet=localStorage.getItem(CFG)||''}catch{}
+const okUrl=u=>/^https:\/\/script\.google\.com\/[\w\-./]+\/exec$/.test(u);
+async function call(url,body){
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
+ try{const r=await fetch(url,body?{method:'POST',body:JSON.stringify(body),signal:c.signal}:{signal:c.signal});
+  const j=JSON.parse(await r.text());if(!j.ok)throw Error('sheet');return j}finally{clearTimeout(t)}}
+function payload(d){
+ const ex=P[d.w].ex.filter(x=>filled(d.e[x.id])).map(x=>{const e=d.e[x.id],sets=Array.from({length:x.s},(_,i)=>e.sets?.[i]||'');
+  return{name:x.n,kg:e.kg||(x.bw&&sets.some(Boolean)?'משקל גוף':''),sets,note:[e.cam&&'צולם',e.note].filter(Boolean).join(' · ')}});
+ if(d.note&&ex[0])ex[0].note=[ex[0].note,'כללי: '+d.note].filter(Boolean).join(' · ');
+ return{workout:d.w,date:d.date||dayOf(d),exercises:ex}}
+function sendLabel(){if(tab!=='H'&&!sending)$('send').textContent=hasData(draft(tab))&&draft(tab).pushed?'הטבלה מעודכנת':'עדכון הטבלה'}
+async function push(id){
+ const d=docs[id];if(!d||sending)return;
+ const body=payload(d);if(!body.exercises.length)return toast('אין תרגילים מלאים לעדכון');
+ if(!sheet){pend=id;return openCfg()}
+ sending=true;$('send').disabled=true;$('send').textContent='מעדכן…';toast('מעדכן את הטבלה…');
+ try{const r=await call(sheet,body);
+  if(docs[id]&&docs[id].at===d.at)put(id,{...docs[id],pushed:true});
+  if(tab==='H')drawHist();
+  toast(r.missing?.length?'עודכן, אבל לא נמצאו בטבלה: '+r.missing.join(', '):'הטבלה עודכנה')}
+ catch{toast(navigator.onLine?'הטבלה לא עודכנה. האימון שמור כאן.':'אין קליטה. האימון שמור כאן, ואפשר לעדכן אחר כך.','ניסיון נוסף',()=>push(id))}
+ sending=false;$('send').disabled=false;sendLabel()}
+$('send').onclick=()=>{if(hasData(draft(tab)))push('draft-'+tab);else toast('עוד לא הוזן שום משקל או חזרות. אימונים קודמים נמצאים בהיסטוריה.')};
+
+let code='';
+function openCfg(){$('url').value=sheet;$('cs').textContent=sheet?'הטבלה מחוברת.':'';$('code').textContent='העתקת הקוד';$('dlg').showModal();$('dlg').scrollTop=0;if(!code)fetch('apps-script.gs').then(r=>r.text()).then(t=>code=t).catch(()=>{})}
+$('openCfg').onclick=()=>{pend=null;openCfg()};$('x').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('code').onclick=async()=>{try{if(!code)throw 0;await navigator.clipboard.writeText(code);$('code').textContent='הקוד הועתק'}catch{$('cs').textContent='ההעתקה לא הצליחה. כדאי לנסות שוב עם קליטה.'}};
+$('test').onclick=async()=>{
+ const u=$('url').value.trim();
+ if(!okUrl(u))return $('cs').textContent='הקישור צריך להתחיל ב-script.google.com ולהסתיים ב-/exec.';
+ $('test').disabled=true;$('cs').textContent='בודק…';
+ try{const r=await call(u);if(!r.found)throw 0;sheet=u;try{localStorage.setItem(CFG,u)}catch{}
+  $('cs').textContent='מחובר לטבלה ״'+r.name+'״. נמצאו '+r.found+' תרגילים.';
+  if(pend){const id=pend;pend=null;$('dlg').close();push(id)}}
+ catch{$('cs').textContent='אין תשובה מהטבלה. כדאי לוודא שנבחר Anyone ושאושרה ההרשאה.'}
+ $('test').disabled=false};
+
+/* ---------- backup ---------- */
+$('exp').onclick=async()=>{
+ const name='workouts-'+today()+'.json',f=new File([JSON.stringify({docs},null,1)],name,{type:'application/json'});
+ if(navigator.canShare?.({files:[f]})&&/iP|Android/.test(navigator.userAgent)){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('impB').onclick=()=>$('imp').click();
+$('imp').onchange=async()=>{
+ const f=$('imp').files[0];$('imp').value='';if(!f)return;
+ try{const j=JSON.parse(await f.text());let n=0;
+  for(const[id,d]of Object.entries(j.docs)){
+   if(!/^(s-[\w-]+|draft-[AB])$/.test(id)||!['A','B'].includes(d?.w)||!d.e||typeof d.e!=='object')continue;
+   if(d.kind==='session'&&!/^\d{4}-\d\d-\d\d$/.test(d.date))continue;
+   if(id.startsWith('draft-')?d.kind!=='draft'||!hasData(d):d.kind!=='session')continue;
+   if(docs[id]&&docs[id].at>=d.at)continue;docs[id]=d;n++}
+  keep();newDay();$('dlg').close();go(start());toast(n?'הגיבוי נטען':'אין בגיבוי אימונים חדשים')}
+ catch{toast('הקובץ הזה הוא לא גיבוי של האפליקציה')}};
+
+/* ---------- home screen ---------- */
+const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let ask;
+$('inst').hidden=alone;
+$('instT').textContent=/iP(hone|ad|od)/.test(navigator.userAgent)?'להוספה למסך הבית: בספארי, כפתור השיתוף ואז ״הוספה למסך הבית״. כדאי להוסיף לפני שממלאים, כי האפליקציה במסך הבית שומרת בנפרד.':'אפשר להוסיף את האפליקציה למסך הבית מתפריט הדפדפן.';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('instB').hidden=false;$('instT').hidden=true});
+addEventListener('appinstalled',()=>$('inst').hidden=true);
+$('instB').onclick=()=>ask?.prompt();
+
+let tt;function toast(s,label,fn){const t=$('toast'),b=t.querySelector('button');t.firstElementChild.textContent=s;b.hidden=!label;b.textContent=label||'';b.onclick=()=>{t.hidden=true;fn?.()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
+
+try{docs=JSON.parse(localStorage.getItem(KEY)||'null')?.docs||{}}catch{}
+const rolled=newDay();tab=start();draw();
+if(rolled)toast('האימון הקודם נשמר בהיסטוריה. זה אימון חדש.');
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
